@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Development only: the panel with a pretend backend, for checking its looks. Not in the built app. -->
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>Panel preview</title><style>html{background:#7d93a3!important}#root{width:380px;margin:12px}</style></head>
+  <body>
+    <div id="root"></div>
+    <script type="module">
+      import { mockIPC } from "@tauri-apps/api/mocks";
+      import { emit } from "@tauri-apps/api/event";
+      const status = { settings: { model: "claude-opus-5-6", effort: "low", autonomy: "ask_risky", practice: false }, has_key: !location.search.includes("nokey"), shortcuts: { show: "Ctrl+Alt+Space", stop: "Ctrl+Alt+Backspace" } };
+      window.calls = [];
+      mockIPC((cmd, args) => {
+        if (cmd !== "fit") window.calls.push([cmd, args]);
+        if (cmd === "save_settings") status.settings = args.settings;
+        if (cmd === "status" || cmd.startsWith("save_")) return structuredClone(status);
+      }, { shouldMockEvents: true });
+      window.play = (...events) => Promise.all(events.map((e) => emit("agent", e)));
+      await import("/src/main.tsx");
+    </script>
+  </body>
+</html>

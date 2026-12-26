@@ -1,0 +1,22 @@
+[package]
+name = "skydive"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+skydive-core.workspace = true
+skydive-windows.workspace = true
+skydive-claude.workspace = true
+skydive-local.workspace = true
+async-trait.workspace = true
+keyring = "4"
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-single-instance = "2"
+tokio.workspace = true

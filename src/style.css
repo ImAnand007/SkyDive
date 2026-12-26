@@ -1,0 +1,116 @@
+:root {
+  --ink: #0d1b26;
+  --raised: #172a38;
+  --line: #2b4254;
+  --text: #eaf1f4;
+  --soft: #a3b8c5;
+  --canopy: #ff7a45;
+  --canopy-ink: #1d0c04;
+  --sky: #7cc7ee;
+  --danger: #ff8f86;
+  font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  color: var(--text);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; overflow: hidden; }
+.panel { background: linear-gradient(#142735, var(--ink) 70%); border: 1px solid var(--line); border-radius: 16px; padding: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; font-size: 13px; }
+
+header { display: flex; align-items: center; padding-left: 6px; }
+header h1 { flex: 1; }
+h1 { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: default; user-select: none; }
+h3 { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+small { color: var(--soft); font-size: 12px; }
+
+button { font: inherit; font-weight: 600; color: var(--canopy-ink); background: var(--canopy); border: 0; border-radius: 8px; padding: 5px 12px; cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { filter: brightness(1.1); }
+button:disabled { color: var(--soft); background: var(--line); cursor: default; }
+button.quiet { background: transparent; color: var(--soft); padding: 2px 7px; font-size: 12px; font-weight: 400; }
+button.quiet:hover { background: var(--raised); color: var(--text); }
+button.second { background: var(--line); color: var(--text); }
+/* Never the colour of Allow: the two mean opposite things and can be on screen together. */
+button.stop { background: var(--text); color: var(--ink); }
+button.go { width: 30px; height: 30px; padding: 7px; border-radius: 50%; }
+.go svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+/* The agent itself: still when idle, turning while it works, orange when it needs the person. */
+.orb { --a: var(--sky); --b: #1f5f86; width: 28px; height: 28px; flex: none; border-radius: 50%; position: relative; background: conic-gradient(var(--a), var(--b), var(--a)); cursor: grab; }
+.orb::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, var(--a) 45%, var(--b)); }
+.orb.working { background: conic-gradient(var(--canopy), var(--sky) 40%, transparent 85%); animation: turn 1.1s linear infinite; }
+.orb.waiting { --a: var(--canopy); --b: #8c3513; animation: call 1.2s ease-in-out infinite; }
+.orb.completed { --a: #86e0b4; --b: #1f7a55; }
+.orb.failed { --a: var(--danger); --b: #7d2c27; }
+@keyframes turn { to { rotate: 1turn; } }
+@keyframes call { 50% { box-shadow: 0 0 0 5px rgb(255 122 69 / 0.25); } }
+
+.deck { display: flex; align-items: center; gap: 8px; min-height: 40px; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 4px 5px 4px 6px; }
+.deck:has(textarea:focus) { border-color: var(--sky); }
+textarea { flex: 1; min-width: 0; font: inherit; font-size: 14px; color: var(--text); background: transparent; border: 0; outline: 0; resize: none; padding: 4px 0; max-height: 90px; field-sizing: content; }
+/* The bar around it shows the focus instead. */
+textarea:focus-visible { outline: 0; }
+::placeholder { color: var(--soft); opacity: 1; }
+.hold { flex: 1; font-size: 14px; }
+
+footer { display: flex; align-items: center; min-height: 22px; padding: 0 4px; color: var(--soft); font-size: 12px; }
+footer select { font: inherit; color: inherit; background: var(--ink); border: 0; border-radius: 6px; padding: 2px 0; margin-right: auto; cursor: pointer; }
+footer select:hover { color: var(--text); }
+progress { appearance: none; flex: 1; height: 3px; border: 0; margin: 0 10px 0 2px; }
+progress::-webkit-progress-bar { background: var(--line); border-radius: 2px; }
+progress::-webkit-progress-value { background: var(--canopy); border-radius: 2px; }
+
+.task { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 2px 6px 0; }
+.descent ol { list-style: none; padding: 0; max-height: 108px; overflow-y: auto; }
+.descent li, .now { position: relative; padding: 2px 0 2px 18px; }
+.descent span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.descent li { color: var(--soft); }
+.descent li small { display: block; overflow-wrap: anywhere; }
+.descent li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border: solid var(--sky); border-width: 0 0 1.5px 1.5px; rotate: -45deg; }
+.descent .blocked::before { border-width: 0; top: 10px; height: 2px; rotate: none; background: var(--danger); }
+.descent .said::before { border-width: 0; left: 4px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.descent .unsure::before { border-width: 0; top: 10px; height: 2px; rotate: none; background: var(--soft); }
+.descent .blocked { color: var(--danger); }
+/* What it says to the person is worth reading in full. */
+.descent .said span { color: var(--text); white-space: normal; overflow-wrap: anywhere; }
+.now::before { content: ""; position: absolute; left: 4px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--canopy); }
+.now span { color: transparent; background: linear-gradient(100deg, var(--soft) 35%, #fff 50%, var(--soft) 65%) 100% 0 / 250% 100%; background-clip: text; animation: sweep 1.8s linear infinite; }
+@keyframes sweep { to { background-position: -50% 0; } }
+
+.approval, .question { background: var(--raised); border-radius: 10px; padding: 8px 10px; overflow-wrap: anywhere; }
+.approval { display: grid; gap: 2px; border: 1px solid var(--canopy); }
+.approval.critical { border-color: var(--danger); }
+.approval p { color: var(--soft); }
+.approval h3 { max-height: 100px; overflow-y: auto; white-space: pre-wrap; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+
+.task > h1 { color: var(--soft); font-weight: 400; }
+.result { display: grid; gap: 1px; max-height: 180px; overflow-y: auto; overflow-wrap: anywhere; font-size: 14px; }
+.result.completed h3 { color: #86e0b4; }
+.result.failed h3 { color: var(--danger); }
+.result button { justify-self: start; margin: 4px 0; }
+summary { color: var(--soft); font-size: 12px; cursor: pointer; }
+.notice { color: var(--danger); padding: 0 6px; overflow-wrap: anywhere; }
+
+.settings { display: grid; gap: 12px; padding: 0 6px 4px; max-height: 600px; overflow-y: auto; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend, .settings form > label { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.choice { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; padding: 4px 6px; margin-inline: -6px; border-radius: 8px; cursor: pointer; }
+.choice:hover, .choice:has(:checked) { background: var(--raised); }
+.choice input { accent-color: var(--canopy); margin-top: 3px; }
+.choice small { grid-column: 2; display: none; }
+.choice:has(:checked) small { display: block; }
+.settings form { display: grid; }
+.settings form small { margin-top: 6px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+.segments { display: flex; background: var(--raised); border-radius: 8px; padding: 3px; }
+.segments label { flex: 1; position: relative; text-align: center; cursor: pointer; }
+.segments input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.segments span { display: block; padding: 5px 8px; border-radius: 6px; color: var(--soft); }
+.segments :checked + span { background: var(--line); color: var(--text); font-weight: 600; }
+.segments :focus-visible + span { outline: 2px solid var(--sky); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 8px; }
+dt { color: var(--soft); }
+dd { text-align: right; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

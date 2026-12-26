@@ -1,0 +1,16 @@
+[package]
+name = "skydive-local"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+skydive-core.workspace = true
+async-trait.workspace = true
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
+serde.workspace = true
+# The schema's order is the order the model writes in: its thought has to come before its choice.
+serde_json = { workspace = true, features = ["preserve_order"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["net", "io-util"] }
